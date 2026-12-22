@@ -7,11 +7,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "postinstall": "node scripts/patch-node-csfd-api.mjs",
     "export": "node scripts/export-csfd-ratings.mjs",
     "test": "node --test"
   },
   "dependencies": {
-    "node-csfd-api": "5.11.0"
+    "node-csfd-api": "5.19.0"
   }
 }

@@ -1,0 +1,36 @@
+name: Test
+
+# Runs on pull requests (e.g. Dependabot updates of node-csfd-api) so a broken update shows up before merge,
+# not in the next nightly export. Exports nothing and commits nothing.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Smoke test against ČSFD (first ratings page only)
+        run: node scripts/smoke-csfd.mjs
+        env:
+          CSFD_USER: 115923-bon-go
